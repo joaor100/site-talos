@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Peças e Desenhos | Talos Engenharia Vertical</title>
+<meta name="description" content="Peças para elevadores fabricadas pela Talos: desenhos por conjunto e por tamanho.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="../index.html"><img src="img/talos-branco.png" alt="Talos Engenharia Vertical" width="94" height="40"></a>
+  <nav aria-label="Páginas">
+    <a href="#arcada-inferior" data-v="pecas">Peças</a>
+    
+    <a href="../index.html#contato">Contato</a>
+  </nav>
+  <form id="busca" role="search">
+    <input id="procura" type="search" placeholder="Código ou nome da peça" aria-label="Procurar peça pelo código ou pelo nome" autocomplete="off">
+    <div id="achados" hidden></div>
+  </form>
+</header>
+
+<main>
+  <nav id="fila" class="fila" aria-label="Conjuntos" hidden></nav>
+  <section id="palco" class="palco">
+    <div class="fala">
+      <div id="volta"></div>
+      <h1 id="tit">Peças Talos</h1>
+      <p id="cod" class="codao"></p>
+      <p id="cab"></p>
+      <div id="tams" class="seg" role="group" aria-label="Tamanho"></div>
+      <form id="livre" class="livre" hidden>
+        <label>Largura (mm)<input name="F" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label>Fundo (mm)<input name="L" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label>Porta (mm)<input name="P" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <p id="livre-erro" role="alert"></p>
+      </form>
+      <div id="porta" class="porta" role="group" aria-labelledby="porta-t" hidden>
+        <span id="porta-t">Abertura da porta</span>
+        <div class="seg"><button type="button" data-p="cen">Central</button><button type="button" data-p="dir">Lateral direita</button><button type="button" data-p="esq">Lateral esquerda</button></div>
+      </div>
+      <p id="sub" aria-live="polite">Abrindo a lista de peças.</p>
+      <div id="toque" aria-live="polite"></div>
+    </div>
+    <div class="tela">
+      <div id="tres"></div>
+      <div id="carga"><span id="carga-t">Abrindo o desenho</span><i><b id="carga-b"></b></i></div>
+      <p id="falta3d" hidden>Esta peça ainda não aparece no desenho.</p>
+      <div class="botoes">
+        <label for="sep">Separar as peças <input id="sep" type="range" min="0" max="100" value="0"></label>
+        <button id="b-perto" type="button" hidden>Ver de perto</button>
+        <button id="b-tudo" type="button">Ver tudo</button>
+        <button id="b-menos" type="button" aria-label="Afastar">−</button>
+        <button id="b-mais" type="button" aria-label="Aproximar">+</button>
+        <button id="b-paraf" type="button" aria-pressed="true">Parafusos</button>
+      </div>
+    </div>
+  </section>
+  <section id="corpo" class="corpo"></section>
+</main>
+
+<footer class="pe">
+  <img src="img/talos-branco.png" alt="" width="94" height="40">
+  <p>Talos Engenharia Vertical · (11) 94089-1516 · comercial@talos.com.br</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/palco.js"></script>
+<script src="js/cabine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

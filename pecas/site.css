@@ -1,0 +1,92 @@
+/* Só do site de consulta: palco 3D, lista de peças e ficha */
+
+.palco{position:relative;color:#fff;background:radial-gradient(ellipse 62% 78% at 64% 46%,#6f8da1 0,#456679 34%,#264459 64%,#1b3345 100%)}
+.fala{position:relative;z-index:2;width:340px;min-height:clamp(400px,60vh,620px);margin-left:var(--beira);padding:28px 0 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;pointer-events:none}
+.fala>*{pointer-events:auto}.fala>:empty{display:none}
+.fala .codao{color:#ffb693}#sub{font-size:18px;line-height:1.35;color:#dbe5ec}#sub b{color:#fff}
+#volta a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:#fbd3c0;font-weight:500}
+.fala .seg button{border-color:#ffffff66;background:#ffffff14;color:#fff}.fala .seg button:hover{background:#ffffff26}
+.fala .seg button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1b3345}
+/* cabine: medida escrita pela pessoa e abertura da porta */
+.livre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;width:100%;max-width:340px}
+.livre label,#porta-t{font-size:14px;color:#dbe5ec}
+.livre input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid #ffffff66;border-radius:10px;background:#0f2331;color:#fff;font-size:18px;font-weight:600}
+.livre input[aria-invalid]{border:2px solid #ff9d6e}.livre p{grid-column:1/-1;font-size:15px;font-weight:600;color:#ffb693}.livre p:empty{display:none}
+.porta{display:grid;gap:4px;width:100%;max-width:340px}.porta .seg{flex-wrap:nowrap}.porta .seg button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:15px;white-space:nowrap}
+#toque{width:100%;max-width:330px;padding:12px 16px;border-radius:14px;background:#0f2331e6}
+#toque>*{display:block}#toque b{font-size:18px;line-height:1.25}#toque .c{color:#f4a27b;font-size:24px;font-weight:700;line-height:1.25}
+#toque a{display:flex;align-items:center;min-height:44px;margin-bottom:-8px;font-weight:600;color:#fff}
+
+.tela{position:absolute;inset:0}
+#tres{position:absolute;inset:0;cursor:grab}#tres:active{cursor:grabbing}#tres canvas{display:block;width:100%;height:100%}
+.botoes{position:absolute;left:0;right:var(--beira);z-index:3;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;pointer-events:none}
+.botoes>*{pointer-events:auto}
+.botoes button,.botoes label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#0f2331d9;color:#fff;font-size:15px;font-weight:500}
+.botoes button{cursor:pointer}.botoes button:hover{background:#0f2331}.botoes button[aria-pressed=false]{color:#a9bcc8;text-decoration:line-through}
+input[type=range]{accent-color:#e0703f;width:130px}
+#carga{position:absolute;inset:auto 0 50% 0;margin:auto;width:220px;text-align:center;font-weight:500}
+#falta3d{position:absolute;inset:16px 16px auto;margin:auto;width:fit-content;padding:10px 16px;border-radius:10px;background:#b8481f;color:#fff;font-weight:600}
+#carga i{display:block;height:6px;margin-top:10px;border-radius:6px;background:#ffffff33;overflow:hidden}#carga b{display:block;height:100%;width:0;background:#fff}
+
+/* lista: uma linha por peça, a linha inteira abre a ficha */
+.pecas ul{margin:0;padding:0;list-style:none}
+.pecas a,.pecas button,.cabeca{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 150px;gap:0 16px;align-items:center;padding:6px 10px;margin:0 -10px}
+.cabeca{font-size:14px;font-weight:600;color:var(--texto);border-bottom:1px solid var(--linha)}
+.pecas a,.pecas button{min-height:52px;border-bottom:1px solid var(--linha);text-decoration:none}
+.pecas button{width:calc(100% + 20px);border-width:0 0 1px;background:none;text-align:left;cursor:pointer}
+.pecas :is(a,button):hover{background:var(--cartao)}.pecas :is(a,button):hover b{text-decoration:underline}
+.pecas i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cartao);font-style:normal;font-size:14px;font-weight:700}.pecas :is(a,button):hover i{background:var(--linha)}.pecas i:empty{visibility:hidden}
+.pecas b{font-weight:600}.pecas small{display:block;width:fit-content;font-size:14px;font-weight:400;color:var(--texto)}.pecas .c{color:var(--cobre);font-weight:700}.pecas .nao{color:var(--texto);font-weight:400;font-size:15px}.pecas .d{text-align:right}
+.pecas em{font-style:normal;font-size:14px;font-weight:600;color:var(--cobre)}.pecas .q em{margin-left:8px}
+
+.pecas b em{padding:2px 8px;border-radius:20px;background:var(--cobre-claro);font-size:13px;white-space:nowrap}
+
+/* opcionais: mesmas colunas da lista, sem número */
+.opc{margin:0;padding:0;list-style:none;border-top:1px solid var(--linha)}
+.opc li{display:grid;grid-template-columns:minmax(0,1fr) 96px 150px 216px;gap:0 16px;align-items:center;min-height:56px;padding:6px 0 6px 50px;border-bottom:1px solid var(--linha)}
+.opc b{font-weight:600}.opc small{display:block;font-size:14px;font-weight:400;color:var(--texto)}
+.opc .c{color:var(--cobre);font-weight:700}.opc .nao{color:var(--texto);font-weight:400;font-size:15px}.opc em{font-style:normal;font-size:14px;font-weight:600;color:var(--cobre)}
+.opc .v{justify-self:end;display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cobre);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* kits de parafusos: um quadro por conjunto */
+.cab em{font-style:normal;font-weight:600;color:var(--cobre)}
+.quadros{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))!important;gap:44px 64px!important;align-items:start}
+.quadro{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.quadro h2{font-size:22px}.quadro h2 a{text-decoration-thickness:1px;text-underline-offset:4px}.quadro h2 a:hover{color:var(--cobre)}.quadro p{color:var(--texto)}
+.kit{max-width:760px}.kit th,.kit td{padding:9px 0 9px 14px;border-bottom:1px solid var(--linha);text-align:right;vertical-align:top}.kit th:first-child{padding-left:0;text-align:left}
+.kit thead th{font-size:14px;font-weight:600;color:var(--texto);line-height:1.3;vertical-align:bottom}.kit tbody th{font-weight:500}.kit td b{font-size:18px}
+.kit small{display:block;font-size:14px;font-weight:400;color:var(--texto)}.kit td small,.kit thead small{color:var(--cobre)}.kit em{font-style:normal;font-size:13px;font-weight:600;color:var(--cobre)}
+.kit .c{display:flex;align-items:center;width:fit-content;min-height:32px;color:var(--cobre);font-weight:700}
+
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 40px;margin:0}
+.ficha div{padding:14px 0;border-top:1px solid var(--linha)}
+.ficha dt{font-size:14px;color:var(--texto)}.ficha dd{margin:0;font-size:18px;font-weight:600}.ficha small{display:block;font-size:14px;font-weight:400;color:var(--texto)}
+.mini td a{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-10px -14px;font-size:18px;font-weight:700;text-decoration:none}.mini td a:hover{color:var(--cobre);text-decoration:underline}
+
+@media(max-width:860px){
+  .palco{background:linear-gradient(#1b3345,#1b3345 22%,#54768a 64%,#264459)}
+  .fala{position:static;width:auto;min-height:0;margin:0;padding:14px 16px 8px;gap:10px}#sub{font-size:16px}
+  .tela{position:relative;inset:auto}#tres{position:relative;height:clamp(230px,37vh,420px)}#carga{inset:17vh 0 auto}
+  /* a peça tocada aparece por cima do 3D, sem empurrar a página */
+  #toque{position:absolute;inset:auto 12px 76px;z-index:4;width:auto;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 14px}
+  #toque:empty{display:none}#toque>*{grid-column:1}#toque b{font-size:16px}#toque .c{font-size:18px}#toque a{grid-area:1/2/4/3;margin:0;padding:0 12px;border-radius:10px;background:#b8481f}
+  .botoes{position:static;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:8px 12px 10px;background:#1b3345}.botoes button,.botoes label{flex:none;background:#0f2331}#b-mais,#b-menos{display:none}
+}
+@media(max-width:700px){
+  .cabeca{display:none}.pecas ul{border-top:1px solid var(--linha)}
+  .pecas a,.pecas button{grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;padding:9px 10px}
+  .pecas i{grid-row:1/3}.pecas .c{grid-area:2/2}.pecas .q{grid-area:1/3;text-align:right}.pecas .k{grid-area:2/3;color:var(--texto);font-size:15px}.pecas .h{display:none}.pecas .q em{display:block;margin:0}
+  .opc li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0}.opc .q,.opc .v{text-align:right;justify-self:end}.opc .c{grid-area:2/1}.opc .q{grid-area:1/2}.opc .v{grid-area:2/2}
+  .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}
+}
+
+/* cabine: a escolha do tamanho antes de abrir, e a linha que lembra a escolha na ficha */
+.tamanhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;max-width:1000px}
+.tamanhos button{display:grid;gap:2px;align-content:center;min-height:104px;padding:14px 16px;border:0;border-radius:14px;background:#1b3345;color:#fff;text-align:left;cursor:pointer}
+.tamanhos button:hover{background:#2b4b61}.tamanhos b{font-size:32px;line-height:1.1}.tamanhos span{font-size:15px;color:#dbe5ec}.tamanhos small{font-size:14px;font-weight:600;color:#ffb693}.tamanhos .ultima{box-shadow:inset 0 0 0 2px #e0703f}
+#especial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;max-width:760px}
+#especial label{font-size:14px;color:var(--texto)}#especial input{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:1px solid var(--texto);border-radius:10px;background:var(--fundo);color:var(--tinta);font-size:18px;font-weight:600}
+#especial input[aria-invalid]{border:2px solid var(--cobre)}#especial button{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:#b8481f;color:#fff;font-size:16px;font-weight:600;cursor:pointer}#especial button:hover{background:#9f3c18}
+#especial p{grid-column:1/-1;margin:0;font-weight:600;color:var(--cobre)}#especial p:empty{display:none}
+#cab{font-size:15px;color:#dbe5ec}#cab a{display:inline-block;padding:10px 4px;margin:-10px 0;color:#fbd3c0;font-weight:600}#cab.fora{padding:10px 14px;border-radius:10px;background:#b8481f;color:#fff}#cab.fora a{color:#fff}
+@media(max-width:700px){.tamanhos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tamanhos button{min-height:92px}#especial{grid-template-columns:repeat(3,minmax(0,1fr))}#especial button{grid-column:1/-1}}
+
